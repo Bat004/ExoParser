@@ -12,7 +12,6 @@ public class Boulangerie {
 
     // ÉTAPE 1 : découper le texte complet en lignes
     static String[] lire(String entree) {
-        // TODO
         return null;
     }
 
@@ -31,6 +30,13 @@ public class Boulangerie {
 
     // ÉTAPE 4 : catégorie selon le total
     static String categorie(int total) {
+        // TODO
+        return null;
+    }
+
+    // ÉTAPE 5 : résumé de toute la journée
+    // renvoie {nbPetit, nbMoyen, nbGros, nbIgnorees}
+    static int[] resumer(String entree) {
         // TODO
         return null;
     }
