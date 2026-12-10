@@ -40,4 +40,20 @@ public class BoulangerieCorrection {
         return "GROS";
     }
 
+    static int[] resumer(String entree) {
+        int[] r = new int[4];                            // petit, moyen, gros, ignorées
+        for (String ligne : lire(entree)) {
+            int[] prix = parser(ligne);
+            if (prix == null) {                          // ligne vide ou invalide
+                r[3]++;
+                continue;                                // on passe à la suivante
+            }
+            switch (categorie(total(prix))) {
+                case "PETIT" -> r[0]++;
+                case "MOYEN" -> r[1]++;
+                case "GROS"  -> r[2]++;
+            }
+        }
+        return r;
+    }
 }
