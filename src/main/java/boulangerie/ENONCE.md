@@ -33,7 +33,7 @@ Le patron veut savoir combien de tickets sont **PETIT**, **MOYEN** ou **GROS**, 
 ## Fichiers fournis
 
 - `Boulangerie.java` : méthodes à compléter (`// TODO`)
-- `test/Boulangerie/BoulangerieTest.java` : tests JUnit 5 / AssertJ à lancer, **sans les modifier**
+- `src/test/java/boulangerie/BoulangerieTest.java` : tests JUnit 5 / AssertJ à lancer, **sans les modifier**
 
 ## Consigne
 

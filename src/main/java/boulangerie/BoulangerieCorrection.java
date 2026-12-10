@@ -1,4 +1,4 @@
-package Boulangerie;
+package boulangerie;
 
 public class BoulangerieCorrection {
 
