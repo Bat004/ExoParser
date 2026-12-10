@@ -33,11 +33,11 @@ Le patron veut savoir combien de tickets sont **PETIT**, **MOYEN** ou **GROS**, 
 ## Fichiers fournis
 
 - `Boulangerie.java` : méthodes à compléter (`// TODO`)
-- `TestBoulangerie.java` : tests à lancer, **sans les modifier**
+- `test/Boulangerie/BoulangerieTest.java` : tests JUnit 5 / AssertJ à lancer, **sans les modifier**
 
 ## Consigne
 
-Avance **étape par étape**. Lance `TestBoulangerie` après chaque étape.
+Avance **étape par étape**. Lance les tests après chaque étape : `mvn test` (ou le bouton ▶ de `BoulangerieTest` dans l'IDE).
 
 ### Étape 1 : `lire`
 
@@ -140,10 +140,10 @@ Réutilise les 4 méthodes précédentes. Ne réécris rien.
 
 ## Objectif final
 
-Quand tu lances `TestBoulangerie`, tu dois voir :
+Quand tu lances `mvn test`, tous les tests doivent être verts :
 
 ```
-15 OK / 0 KO
+Tests run: 14, Failures: 0, Errors: 0, Skipped: 0
 ```
 
 ## Bonus
