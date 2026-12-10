@@ -91,4 +91,58 @@ class BoulangerieTest {
             assertThat(Boulangerie.categorie(total)).isEqualTo(attendue);
         }
     }
+    @Nested
+    @DisplayName("Étape 5 : resumer")
+    class Resumer {
+
+        @Test
+        @DisplayName("l'exemple de l'énoncé")
+        void exemple_enonce() {
+            String entree = "3 4 5\n\n1 2\nx 4\n10 15\n-1 5";
+            assertThat(Boulangerie.resumer(entree))
+                    .containsExactly(1, 1, 1, 3);
+        }
+
+        @Test
+        @DisplayName("entrée vide : une seule ligne ignorée")
+        void entree_vide() {
+            assertThat(Boulangerie.resumer(""))
+                    .containsExactly(0, 0, 0, 1);
+        }
+
+        @Test
+        @DisplayName("tous les tickets sont valides")
+        void tous_valides() {
+            assertThat(Boulangerie.resumer("1 2\n10 5\n30"))
+                    .containsExactly(1, 1, 1, 0);
+        }
+
+        @Test
+        @DisplayName("aucun ticket valide")
+        void aucun_valide() {
+            assertThat(Boulangerie.resumer("x\n-3\n\n2.5"))
+                    .containsExactly(0, 0, 0, 4);
+        }
+
+        @Test
+        @DisplayName("les lignes ignorées ne faussent pas les compteurs")
+        void ignorees_ne_comptent_pas_ailleurs() {
+            assertThat(Boulangerie.resumer("x 4\n3 4 5\nabc"))
+                    .containsExactly(0, 1, 0, 2);
+        }
+
+        @ParameterizedTest(name = "\"{0}\" -> {1} petit, {2} moyen, {3} gros, {4} ignorées")
+        @DisplayName("une seule ligne")
+        @CsvSource(delimiter = '|', value = {
+                "1 2   | 1 | 0 | 0 | 0",
+                "10 5  | 0 | 1 | 0 | 0",
+                "30    | 0 | 0 | 1 | 0",
+                "x 4   | 0 | 0 | 0 | 1"
+        })
+        void une_seule_ligne(String ligne, int petit, int moyen, int gros, int ignorees) {
+            assertThat(Boulangerie.resumer(ligne))
+                    .containsExactly(petit, moyen, gros, ignorees);
+        }
+    }
+
 }
