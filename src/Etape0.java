@@ -1,6 +1,6 @@
 public class Etape0 {
     public static void main(String[] args) {
-        String ligne = "3 4 5";
+        String ligne = "1 4 5";
 
         String[] morceaux = ligne.split(" ");
 
